@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&display=swap');
+
+:root {
+  --color-sage: #87A878;
+  --color-sage-dark: #6B8A5C;
+  --color-sage-light: #A8BE9C;
+  --color-navy: #2C3E50;
+  --color-navy-dark: #1A252F;
+  --color-navy-light: #34495E;
+  --color-pearl: #FAF9F6;
+  --color-pearl-dark: #F0EDE6;
+  --color-sandstone: #D4A574;
+  --color-sandstone-dark: #B8935F;
+  --color-bronze: #8B6914;
+  --color-bronze-light: #A17D1A;
+  --color-charcoal: #2C2C2C;
+  --color-charcoal-mid: #404040;
+  --color-stone: #8B8680;
+  --color-stone-light: #B5B0AA;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-pearl);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ─── Ken Burns Hero Animation ─── */
+@keyframes kenBurns {
+  0%   { transform: scale(1.0) translate(0%, 0%); }
+  25%  { transform: scale(1.08) translate(-1.5%, -0.5%); }
+  50%  { transform: scale(1.12) translate(-2%, 1%); }
+  75%  { transform: scale(1.08) translate(-0.5%, 1.5%); }
+  100% { transform: scale(1.0) translate(0%, 0%); }
+}
+
+.ken-burns {
+  animation: kenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ─── Film Grain Texture ─── */
+.film-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+/* ─── Film Subtitle Card Animation ─── */
+@keyframes subtitleEnter {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.subtitle-card {
+  animation: subtitleEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── Scroll Reveal ─── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ─── Film Reel Edge Ornament ─── */
+.film-reel-edge {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 14px,
+    var(--color-charcoal) 14px,
+    var(--color-charcoal) 22px,
+    transparent 22px,
+    transparent 36px
+  );
+}
+
+.film-reel-edge-light {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 14px,
+    rgba(250, 249, 246, 0.3) 14px,
+    rgba(250, 249, 246, 0.3) 22px,
+    transparent 22px,
+    transparent 36px
+  );
+}
+
+/* ─── Vintage Texture Overlay ─── */
+.vintage-texture {
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(135, 168, 120, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(44, 62, 80, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(212, 165, 116, 0.04) 0%, transparent 40%);
+}
+
+/* ─── Scene Title Card ─── */
+.scene-card {
+  background: var(--color-charcoal);
+  border-left: 3px solid var(--color-bronze);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-card:hover {
+  transform: translateX(6px);
+  border-left-color: var(--color-sage);
+}
+
+/* ─── Journey Card ─── */
+.journey-card {
+  background: white;
+  border: 1px solid var(--color-sandstone);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.journey-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-sage), var(--color-bronze));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-card:hover::before {
+  transform: scaleX(1);
+}
+
+.journey-card:hover {
+  box-shadow: 0 12px 40px rgba(135, 168, 120, 0.12);
+  transform: translateY(-4px);
+}
+
+/* ─── RSVP Form Styles ─── */
+.rsvp-input {
+  background: rgba(250, 249, 246, 0.8);
+  border: 1px solid var(--color-sandstone-dark);
+  color: var(--color-charcoal);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.rsvp-input:focus {
+  border-color: var(--color-sage);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(135, 168, 120, 0.1);
+}
+
+.rsvp-input::placeholder {
+  color: var(--color-stone-light);
+}
+
+/* ─── Dot Pattern ─── */
+.dot-pattern {
+  background-image: radial-gradient(rgba(44, 44, 44, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Pull Quote ─── */
+.pull-quote {
+  border-left: 2px solid var(--color-bronze);
+  padding-left: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* ─── Gradient Text ─── */
+.gradient-text-sage {
+  background: linear-gradient(135deg, var(--color-sage), var(--color-bronze));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Nav scroll state ─── */
+.nav-scrolled {
+  background: rgba(250, 249, 246, 0.92) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-sandstone);
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+/* ─── Attendance Radio ─── */
+.attendance-option {
+  cursor: pointer;
+  border: 1px solid var(--color-sandstone-dark);
+  padding: 0.75rem 1.5rem;
+  transition: all 0.25s ease;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.attendance-option:hover {
+  border-color: var(--color-sage);
+  color: var(--color-sage);
+}
+
+.attendance-option.selected {
+  background: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+}
+
+/* ─── Float animation for decorative elements ─── */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+.float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+/* ─── Horizontal scroll film strip ─── */
+@keyframes filmScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.film-strip-scroll {
+  animation: filmScroll 30s linear infinite;
+  will-change: transform;
+}
+
+/* ─── Location stamp ─── */
+.location-stamp {
+  border: 2px solid var(--color-bronze);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns,
+  .film-strip-scroll,
+  .float-slow,
+  .subtitle-card {
+    animation: none;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
