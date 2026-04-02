@@ -21,13 +21,13 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         {/* Animated live background layer */}
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=60')] bg-cover bg-center opacity-25 animate-pulse" />
+          <div className="absolute inset-0 bg-[url(/assets/mountain.jpg)] bg-cover bg-center opacity-25 animate-pulse" />
           <div className="absolute inset-0 bg-gradient-to-br from-sage/20 via-transparent to-bronze/20 animate-pulse" style={{ animationDuration: '8s', animationDelay: '2s' }} />
         </div>
         
         <div className="ken-burns w-full h-full relative z-10">
           <AppImage
-            src="https://images.unsplash.com/photo-1552832230-c0197dd211b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            src="/assets/mountain.jpg"
             alt="Tuscan countryside rolling hills with cypress trees and golden sunlight"
             fill
             priority

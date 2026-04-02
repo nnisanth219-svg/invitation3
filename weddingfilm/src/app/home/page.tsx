@@ -33,8 +33,8 @@ export default function HomePage() {
             "@context": "https://schema.org",
             "@type": "Event",
             "name": "Sophia Romano & Lucas Conti Wedding",
-            "startDate": "2026-06-14",
-            "endDate": "2026-06-15",
+            "startDate": "2026-06-14T17:00:00+02:00",
+            "endDate": "2026-06-15T23:59:00+02:00",
             "location": {
               "@type": "Place",
               "name": "Villa di Borgo, Florence",
